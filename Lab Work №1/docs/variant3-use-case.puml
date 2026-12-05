@@ -20,7 +20,7 @@ rectangle "Сервис консультаций медсестёр" {
   package "Начало обращения" {
     usecase "UC-01 [FR-01]\nСоздать обращение" as UC01
     usecase "UC-02 [FR-02]\nПоказать крайнее время\nпервого ответа" as UC02
-    usecase "UC-03 [FR-03]\nНазначить медсестру\nпо языку и нагрузке" as UC03
+    usecase "UC-03 [FR-03]\nНазначить медсестру\nна смене по языку\nи нагрузке" as UC03
     usecase "UC-04 [FR-04]\nНачать или завершить смену" as UC04
     usecase "UC-12 [FR-12]\nПереназначить при\nзадержке ответа" as UC12
   }
@@ -43,6 +43,9 @@ Client -- UC06
 Client -- UC11
 Nurse -- UC04
 Nurse -- UC05
+Nurse -- UC06
+Nurse -- UC07
+Nurse -- UC08
 Nurse -- UC10
 Nurse -- UC11
 Registrar -- UC10
