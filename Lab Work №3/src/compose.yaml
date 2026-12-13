@@ -1,0 +1,13 @@
+services:
+  database:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: consultations
+      POSTGRES_USER: consultations
+      POSTGRES_PASSWORD: study-password
+    ports:
+      - "127.0.0.1:55434:5432"
+    volumes:
+      - consultation_data:/var/lib/postgresql/data
+volumes:
+  consultation_data:
