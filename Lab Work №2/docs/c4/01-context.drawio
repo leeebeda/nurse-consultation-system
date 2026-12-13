@@ -1,0 +1,63 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net">
+  <diagram id="01-context" name="C4-L1. Системный контекст сервиса консультаций">
+    <mxGraphModel dx="1400" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1458" pageHeight="367" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="C4-L1. Системный контекст сервиса консультаций" style="text;html=1;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=24;fontStyle=1;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="0.00" y="0.00" width="1458.00" height="45.00" as="geometry" />
+        </mxCell>
+        <mxCell id="client" value="&lt;b style=&quot;font-size:18px&quot;&gt;Клиент&lt;/b&gt;&lt;br/&gt;&lt;span style=&quot;font-size:14px&quot;&gt;[Person]&lt;/span&gt;&lt;br/&gt;&lt;span style=&quot;font-size:15px&quot;&gt;Создаёт обращение, ведёт чат,&lt;br/&gt;разрешает доступ к документам&lt;/span&gt;&lt;br/&gt;&lt;span style=&quot;font-size:13px&quot;&gt;SH-01&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=15;align=center;verticalAlign=middle;spacing=10;fillColor=#0B416C;strokeColor=#0B416C;fontColor=#FFFFFF;strokeWidth=1.4;" vertex="1" parent="1">
+          <mxGeometry x="35.01" y="51.80" width="258.25" height="131.28" as="geometry" />
+        </mxCell>
+        <mxCell id="nurse" value="&lt;b style=&quot;font-size:18px&quot;&gt;Медсестра&lt;/b&gt;&lt;br/&gt;&lt;span style=&quot;font-size:14px&quot;&gt;[Person]&lt;/span&gt;&lt;br/&gt;&lt;span style=&quot;font-size:15px&quot;&gt;Консультирует клиента,&lt;br/&gt;организует очную помощь&lt;/span&gt;&lt;br/&gt;&lt;span style=&quot;font-size:13px&quot;&gt;SH-02&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=15;align=center;verticalAlign=middle;spacing=10;fillColor=#0B416C;strokeColor=#0B416C;fontColor=#FFFFFF;strokeWidth=1.4;" vertex="1" parent="1">
+          <mxGeometry x="57.93" y="229.80" width="212.41" height="131.28" as="geometry" />
+        </mxCell>
+        <mxCell id="system" value="&lt;b style=&quot;font-size:18px&quot;&gt;Сервис консультаций медсестёр&lt;/b&gt;&lt;br/&gt;&lt;span style=&quot;font-size:14px&quot;&gt;[System]&lt;/span&gt;&lt;br/&gt;&lt;span style=&quot;font-size:15px&quot;&gt;Распределение обращений, чат,&lt;br/&gt;документы, подсказки и запись&lt;/span&gt;" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=15;align=center;verticalAlign=middle;spacing=10;fillColor=#1767AD;strokeColor=#12578E;fontColor=#FFFFFF;strokeWidth=1.4;" vertex="1" parent="1">
+          <mxGeometry x="597.07" y="151.60" width="309.10" height="109.68" as="geometry" />
+        </mxCell>
+        <mxCell id="registrar" value="&lt;b style=&quot;font-size:18px&quot;&gt;Сотрудник регистратуры&lt;/b&gt;&lt;br/&gt;&lt;span style=&quot;font-size:14px&quot;&gt;[Person]&lt;/span&gt;&lt;br/&gt;&lt;span style=&quot;font-size:15px&quot;&gt;Предлагает время приёма&lt;br/&gt;через кабинет клиники&lt;/span&gt;&lt;br/&gt;&lt;span style=&quot;font-size:13px&quot;&gt;SH-03&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=15;align=center;verticalAlign=middle;spacing=10;fillColor=#0B416C;strokeColor=#0B416C;fontColor=#FFFFFF;strokeWidth=1.4;" vertex="1" parent="1">
+          <mxGeometry x="1178.86" y="140.80" width="244.08" height="131.28" as="geometry" />
+        </mxCell>
+        <mxCell id="edge0" value="" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#526779;strokeWidth=1.2;exitX=1;exitY=0.6487687160642789;exitDx=0;exitDy=0;entryX=0;entryY=0.28628270494613267;entryDx=0;entryDy=0;" edge="1" parent="1" source="client" target="system">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="379.94" y="150.09" />
+              <mxPoint x="494.45" y="167.50" />
+              <mxPoint x="587.25" y="181.61" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edgeLabel0" value="Отправляет вопрос и документы,&lt;br/&gt;получает консультацию&lt;br/&gt;[HTTPS]" style="text;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=14;fontColor=#324C61;fillColor=#FFFFFF;strokeColor=none;spacing=2;" vertex="1" parent="1">
+          <mxGeometry x="324.66" y="86.54" width="241.00" height="64.00" as="geometry" />
+        </mxCell>
+        <mxCell id="edge1" value="" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#526779;strokeWidth=1.2;exitX=1;exitY=0.37861600151130126;exitDx=0;exitDy=0;entryX=0;entryY=0.7169996425888236;entryDx=0;entryDy=0;" edge="1" parent="1" source="nurse" target="system">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="386.07" y="262.15" />
+              <mxPoint x="554.07" y="236.84" />
+              <mxPoint x="567.69" y="234.73" />
+              <mxPoint x="587.75" y="231.63" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edgeLabel1" value="Ведёт смену и чат,&lt;br/&gt;оформляет направление&lt;br/&gt;[HTTPS]" style="text;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=14;fontColor=#324C61;fillColor=#FFFFFF;strokeColor=none;spacing=2;" vertex="1" parent="1">
+          <mxGeometry x="358.41" y="179.64" width="173.50" height="64.00" as="geometry" />
+        </mxCell>
+        <mxCell id="edge2" value="" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#526779;strokeWidth=1.2;exitX=1;exitY=0.4999999999999999;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="system" target="registrar">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="989.33" y="206.44" />
+              <mxPoint x="1090.40" y="206.44" />
+              <mxPoint x="1169.30" y="206.44" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edgeLabel2" value="Передаёт запрос на приём,&lt;br/&gt;получает варианты времени&lt;br/&gt;[HTTPS]" style="text;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=14;fontColor=#324C61;fillColor=#FFFFFF;strokeColor=none;spacing=2;" vertex="1" parent="1">
+          <mxGeometry x="940.75" y="149.24" width="203.50" height="64.00" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

@@ -1,0 +1,128 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net">
+  <diagram id="04-components-worker" name="C4-L3. Компоненты планировщика обращений">
+    <mxGraphModel dx="1400" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="934" pageHeight="1094" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="C4-L3. Компоненты планировщика обращений" style="text;html=1;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=24;fontStyle=1;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="0.00" y="0.00" width="934.00" height="45.00" as="geometry" />
+        </mxCell>
+        <mxCell id="scope" value="" style="rounded=0;html=1;whiteSpace=wrap;dashed=1;dashPattern=6 4;fillColor=none;strokeColor=#90A4B5;fontColor=#4D6475;fontFamily=Arial;fontSize=19;align=center;verticalAlign=top;spacingTop=8;" vertex="1" parent="1">
+          <mxGeometry x="43.00" y="59.80" width="848.00" height="788.22" as="geometry" />
+        </mxCell>
+        <mxCell id="scheduler" value="&lt;b style=&quot;font-size:18px&quot;&gt;TimerScheduler&lt;/b&gt;&lt;br/&gt;&lt;span style=&quot;font-size:14px&quot;&gt;[Component]&lt;br/&gt;C#, BackgroundService&lt;/span&gt;&lt;br/&gt;&lt;span style=&quot;font-size:15px&quot;&gt;Периодический запуск&lt;br/&gt;проверок очереди и сроков&lt;/span&gt;&lt;br/&gt;&lt;span style=&quot;font-size:13px&quot;&gt;FR-03, FR-12&lt;/span&gt;" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=15;align=center;verticalAlign=middle;spacing=10;fillColor=#D9EAF7;strokeColor=#4F84AB;fontColor=#173A56;strokeWidth=1.4;" vertex="1" parent="scope">
+          <mxGeometry x="289.54" y="58.78" width="224.91" height="154.08" as="geometry" />
+        </mxCell>
+        <mxCell id="queue" value="&lt;b style=&quot;font-size:18px&quot;&gt;QueueAssignmentJob&lt;/b&gt;&lt;br/&gt;&lt;span style=&quot;font-size:14px&quot;&gt;[Component]&lt;br/&gt;C#&lt;/span&gt;&lt;br/&gt;&lt;span style=&quot;font-size:15px&quot;&gt;Запускает назначение&lt;br/&gt;ожидающих обращений&lt;/span&gt;&lt;br/&gt;&lt;span style=&quot;font-size:13px&quot;&gt;FR-03&lt;/span&gt;" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=15;align=center;verticalAlign=middle;spacing=10;fillColor=#D9EAF7;strokeColor=#4F84AB;fontColor=#173A56;strokeWidth=1.4;" vertex="1" parent="scope">
+          <mxGeometry x="27.97" y="332.46" width="220.07" height="154.08" as="geometry" />
+        </mxCell>
+        <mxCell id="timeout" value="&lt;b style=&quot;font-size:18px&quot;&gt;FirstReplyTimeoutJob&lt;/b&gt;&lt;br/&gt;&lt;span style=&quot;font-size:14px&quot;&gt;[Component]&lt;br/&gt;C#&lt;/span&gt;&lt;br/&gt;&lt;span style=&quot;font-size:15px&quot;&gt;Запускает переназначение&lt;br/&gt;через 5 минут без ответа&lt;/span&gt;&lt;br/&gt;&lt;span style=&quot;font-size:13px&quot;&gt;FR-12&lt;/span&gt;" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=15;align=center;verticalAlign=middle;spacing=10;fillColor=#D9EAF7;strokeColor=#4F84AB;fontColor=#173A56;strokeWidth=1.4;" vertex="1" parent="scope">
+          <mxGeometry x="294.54" y="332.46" width="224.91" height="154.08" as="geometry" />
+        </mxCell>
+        <mxCell id="sla" value="&lt;b style=&quot;font-size:18px&quot;&gt;SlaBreachJob&lt;/b&gt;&lt;br/&gt;&lt;span style=&quot;font-size:14px&quot;&gt;[Component]&lt;br/&gt;C#&lt;/span&gt;&lt;br/&gt;&lt;span style=&quot;font-size:15px&quot;&gt;Запускает фиксацию&lt;br/&gt;просроченного первого ответа&lt;/span&gt;&lt;br/&gt;&lt;span style=&quot;font-size:13px&quot;&gt;NFR-06; FR-12&lt;/span&gt;" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=15;align=center;verticalAlign=middle;spacing=10;fillColor=#D9EAF7;strokeColor=#4F84AB;fontColor=#173A56;strokeWidth=1.4;" vertex="1" parent="scope">
+          <mxGeometry x="565.96" y="332.46" width="254.08" height="154.08" as="geometry" />
+        </mxCell>
+        <mxCell id="client" value="&lt;b style=&quot;font-size:18px&quot;&gt;InternalApiClient&lt;/b&gt;&lt;br/&gt;&lt;span style=&quot;font-size:14px&quot;&gt;[Component]&lt;br/&gt;C#, HttpClient&lt;/span&gt;&lt;br/&gt;&lt;span style=&quot;font-size:15px&quot;&gt;Служебное соединение,&lt;br/&gt;тайм-ауты и ошибки запроса&lt;/span&gt;&lt;br/&gt;&lt;span style=&quot;font-size:13px&quot;&gt;FR-03, FR-12&lt;/span&gt;" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=15;align=center;verticalAlign=middle;spacing=10;fillColor=#D9EAF7;strokeColor=#4F84AB;fontColor=#173A56;strokeWidth=1.4;" vertex="1" parent="scope">
+          <mxGeometry x="292.05" y="606.14" width="229.90" height="154.08" as="geometry" />
+        </mxCell>
+        <mxCell id="api" value="&lt;b style=&quot;font-size:18px&quot;&gt;Сервер консультаций, API&lt;/b&gt;&lt;br/&gt;&lt;span style=&quot;font-size:14px&quot;&gt;[Container: API]&lt;br/&gt;C#, ASP.NET Core&lt;/span&gt;&lt;br/&gt;&lt;span style=&quot;font-size:15px&quot;&gt;Транзакционные операции&lt;br/&gt;над очередью и сроками&lt;/span&gt;" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=15;align=center;verticalAlign=middle;spacing=10;fillColor=#347FB9;strokeColor=#21679D;fontColor=#FFFFFF;strokeWidth=1.4;" vertex="1" parent="1">
+          <mxGeometry x="322.96" y="956.42" width="254.08" height="132.48" as="geometry" />
+        </mxCell>
+        <mxCell id="edge0" value="" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#526779;strokeWidth=1.2;exitX=0;exitY=0.9525571131879544;exitDx=0;exitDy=0;entryX=0.6546794627115256;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="scheduler" target="queue">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="288.44" y="291.74" />
+              <mxPoint x="249.08" y="315.66" />
+              <mxPoint x="234.49" y="348.37" />
+              <mxPoint x="218.82" y="383.50" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edgeLabel0" value="Запускает проход очереди&lt;br/&gt;[in-process call]" style="text;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=14;fontColor=#324C61;fillColor=#FFFFFF;strokeColor=none;spacing=2;" vertex="1" parent="1">
+          <mxGeometry x="240.54" y="309.46" width="196.00" height="46.00" as="geometry" />
+        </mxCell>
+        <mxCell id="edge1" value="" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#526779;strokeWidth=1.2;exitX=0.4836381614984598;exitY=1;exitDx=0;exitDy=0;entryX=0.46932155280961224;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="scheduler" target="timeout">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="440.22" y="296.39" />
+              <mxPoint x="439.30" y="315.66" />
+              <mxPoint x="439.30" y="349.26" />
+              <mxPoint x="440.59" y="363.62" />
+              <mxPoint x="442.27" y="382.37" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edgeLabel1" value="Проверяет задержку ответа&lt;br/&gt;[in-process call]" style="text;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=14;fontColor=#324C61;fillColor=#FFFFFF;strokeColor=none;spacing=2;" vertex="1" parent="1">
+          <mxGeometry x="430.90" y="309.46" width="203.50" height="46.00" as="geometry" />
+        </mxCell>
+        <mxCell id="edge2" value="" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#526779;strokeWidth=1.2;exitX=1;exitY=0.9704049844236762;exitDx=0;exitDy=0;entryX=0.29730857270600525;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="scheduler" target="sla">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="597.81" y="293.38" />
+              <mxPoint x="633.00" y="315.66" />
+              <mxPoint x="655.44" y="348.92" />
+              <mxPoint x="679.38" y="384.39" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edgeLabel2" value="Проверяет обещанный срок&lt;br/&gt;[in-process call]" style="text;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=14;fontColor=#324C61;fillColor=#FFFFFF;strokeColor=none;spacing=2;" vertex="1" parent="1">
+          <mxGeometry x="646.71" y="309.46" width="196.00" height="46.00" as="geometry" />
+        </mxCell>
+        <mxCell id="edge3" value="" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#526779;strokeWidth=1.2;exitX=0.7238399040296635;exitY=1;exitDx=0;exitDy=0;entryX=0.02197272591247102;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="queue" target="client">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="254.88" y="584.78" />
+              <mxPoint x="279.51" y="622.94" />
+              <mxPoint x="302.97" y="639.32" />
+              <mxPoint x="332.48" y="659.92" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edgeLabel3" value="DispatchWaitingAsync(ct)&lt;br/&gt;[in-process call]" style="text;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=14;fontColor=#324C61;fillColor=#FFFFFF;strokeColor=none;spacing=2;" vertex="1" parent="1">
+          <mxGeometry x="261.26" y="583.14" width="196.00" height="46.00" as="geometry" />
+        </mxCell>
+        <mxCell id="edge4" value="" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#526779;strokeWidth=1.2;exitX=0.49999999999999994;exitY=1;exitDx=0;exitDy=0;entryX=0.49999999999999994;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="timeout" target="client">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="450.00" y="580.85" />
+              <mxPoint x="450.00" y="621.23" />
+              <mxPoint x="450.00" y="656.39" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edgeLabel4" value="ReassignOverdueAsync(ct)&lt;br/&gt;[in-process call]" style="text;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=14;fontColor=#324C61;fillColor=#FFFFFF;strokeColor=none;spacing=2;" vertex="1" parent="1">
+          <mxGeometry x="437.20" y="583.14" width="196.00" height="46.00" as="geometry" />
+        </mxCell>
+        <mxCell id="edge5" value="" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#526779;strokeWidth=1.2;exitX=0.2933728168362189;exitY=1;exitDx=0;exitDy=0;entryX=1;entryY=0.0009086188992737541;entryDx=0;entryDy=0;" edge="1" parent="1" source="sla" target="client">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="657.25" y="584.78" />
+              <mxPoint x="631.00" y="622.94" />
+              <mxPoint x="605.06" y="640.00" />
+              <mxPoint x="572.81" y="661.21" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edgeLabel5" value="CheckSlaAsync(ct)&lt;br/&gt;[in-process call]" style="text;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=14;fontColor=#324C61;fillColor=#FFFFFF;strokeColor=none;spacing=2;" vertex="1" parent="1">
+          <mxGeometry x="641.06" y="583.14" width="143.50" height="46.00" as="geometry" />
+        </mxCell>
+        <mxCell id="edge6" value="" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#526779;strokeWidth=1.2;exitX=0.49999999999999994;exitY=1;exitDx=0;exitDy=0;entryX=0.4999999999999999;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="client" target="api">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="450.00" y="859.98" />
+              <mxPoint x="450.00" y="907.78" />
+              <mxPoint x="450.00" y="946.90" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edgeLabel6" value="Вызывает внутренние&lt;br/&gt;идемпотентные команды&lt;br/&gt;[HTTPS/mTLS]" style="text;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=14;fontColor=#324C61;fillColor=#FFFFFF;strokeColor=none;spacing=2;" vertex="1" parent="1">
+          <mxGeometry x="442.99" y="856.22" width="173.50" height="64.00" as="geometry" />
+        </mxCell>
+        <mxCell id="scope-title" parent="1" vertex="1" value="Планировщик обращений [Container: Worker] — C#, .NET Worker Service" style="text;html=1;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=none;fontColor=#4D6475;fontFamily=Arial;fontSize=19;align=center;verticalAlign=middle;">
+          <mxGeometry as="geometry" x="122.0" y="63.8" width="690" height="30" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
