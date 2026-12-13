@@ -1,0 +1,118 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net">
+  <diagram id="02-containers" name="C4-L2. Контейнеры сервиса консультаций">
+    <mxGraphModel dx="1400" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="967" pageHeight="1243" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="C4-L2. Контейнеры сервиса консультаций" style="text;html=1;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=24;fontStyle=1;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="0.00" y="0.00" width="967.00" height="45.00" as="geometry" />
+        </mxCell>
+        <mxCell id="scope" value="" style="rounded=0;html=1;whiteSpace=wrap;dashed=1;dashPattern=6 4;fillColor=none;strokeColor=#90A4B5;fontColor=#4D6475;fontFamily=Arial;fontSize=19;align=center;verticalAlign=top;spacingTop=8;" vertex="1" parent="1">
+          <mxGeometry x="43.00" y="59.80" width="881.00" height="1170.10" as="geometry" />
+        </mxCell>
+        <mxCell id="web" value="&lt;b style=&quot;font-size:18px&quot;&gt;Веб-приложение&lt;/b&gt;&lt;br/&gt;&lt;span style=&quot;font-size:14px&quot;&gt;[Container: SPA]&lt;br/&gt;React, TypeScript&lt;/span&gt;&lt;br/&gt;&lt;span style=&quot;font-size:15px&quot;&gt;Кабинеты клиента, медсестры&lt;br/&gt;и сотрудника регистратуры&lt;/span&gt;&lt;br/&gt;&lt;span style=&quot;font-size:13px&quot;&gt;FR-01…FR-13&lt;/span&gt;" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=15;align=center;verticalAlign=middle;spacing=10;fillColor=#347FB9;strokeColor=#21679D;fontColor=#FFFFFF;strokeWidth=1.4;" vertex="1" parent="scope">
+          <mxGeometry x="131.21" y="58.76" width="241.58" height="154.08" as="geometry" />
+        </mxCell>
+        <mxCell id="gateway" value="&lt;b style=&quot;font-size:18px&quot;&gt;Входной шлюз&lt;/b&gt;&lt;br/&gt;&lt;span style=&quot;font-size:14px&quot;&gt;[Container: Reverse Proxy]&lt;br/&gt;Nginx&lt;/span&gt;&lt;br/&gt;&lt;span style=&quot;font-size:15px&quot;&gt;Статические файлы интерфейса,&lt;br/&gt;маршрутизация запросов и TLS&lt;/span&gt;&lt;br/&gt;&lt;span style=&quot;font-size:13px&quot;&gt;NFR-01, NFR-05&lt;/span&gt;" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=15;align=center;verticalAlign=middle;spacing=10;fillColor=#347FB9;strokeColor=#21679D;fontColor=#FFFFFF;strokeWidth=1.4;" vertex="1" parent="scope">
+          <mxGeometry x="122.88" y="349.28" width="258.25" height="154.08" as="geometry" />
+        </mxCell>
+        <mxCell id="api" value="&lt;b style=&quot;font-size:18px&quot;&gt;Сервер консультаций, API&lt;/b&gt;&lt;br/&gt;&lt;span style=&quot;font-size:14px&quot;&gt;[Container: API]&lt;br/&gt;C#, ASP.NET Core, SignalR&lt;/span&gt;&lt;br/&gt;&lt;span style=&quot;font-size:15px&quot;&gt;Обращения, чат, документы,&lt;br/&gt;подсказки и направления&lt;/span&gt;&lt;br/&gt;&lt;span style=&quot;font-size:13px&quot;&gt;FR-01…FR-13&lt;/span&gt;" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=15;align=center;verticalAlign=middle;spacing=10;fillColor=#347FB9;strokeColor=#21679D;fontColor=#FFFFFF;strokeWidth=1.4;" vertex="1" parent="scope">
+          <mxGeometry x="292.96" y="639.76" width="254.08" height="154.08" as="geometry" />
+        </mxCell>
+        <mxCell id="worker" value="&lt;b style=&quot;font-size:18px&quot;&gt;Планировщик обращений&lt;/b&gt;&lt;br/&gt;&lt;span style=&quot;font-size:14px&quot;&gt;[Container: Worker]&lt;br/&gt;C#, .NET Worker Service&lt;/span&gt;&lt;br/&gt;&lt;span style=&quot;font-size:15px&quot;&gt;Ожидающие обращения,&lt;br/&gt;переназначение и контроль SLA&lt;/span&gt;&lt;br/&gt;&lt;span style=&quot;font-size:13px&quot;&gt;FR-03, FR-12; NFR-06&lt;/span&gt;" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=15;align=center;verticalAlign=middle;spacing=10;fillColor=#347FB9;strokeColor=#21679D;fontColor=#FFFFFF;strokeWidth=1.4;" vertex="1" parent="scope">
+          <mxGeometry x="428.20" y="349.28" width="261.60" height="154.08" as="geometry" />
+        </mxCell>
+        <mxCell id="db" value="&lt;b style=&quot;font-size:18px&quot;&gt;Общая база данных&lt;/b&gt;&lt;br/&gt;&lt;span style=&quot;font-size:14px&quot;&gt;[Container: Database]&lt;br/&gt;PostgreSQL&lt;/span&gt;&lt;br/&gt;&lt;span style=&quot;font-size:15px&quot;&gt;Пользователи, обращения,&lt;br/&gt;сообщения, назначения и согласия&lt;/span&gt;&lt;br/&gt;&lt;span style=&quot;font-size:13px&quot;&gt;FR-01…FR-13&lt;/span&gt;" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=15;align=center;verticalAlign=middle;spacing=10;fillColor=#347FB9;strokeColor=#21679D;fontColor=#FFFFFF;strokeWidth=1.4;shape=cylinder3;boundedLbl=1;backgroundOutline=1;size=14;" vertex="1" parent="scope">
+          <mxGeometry x="28.46" y="930.24" width="279.09" height="211.86" as="geometry" />
+        </mxCell>
+        <mxCell id="documents" value="&lt;b style=&quot;font-size:18px&quot;&gt;Хранилище документов&lt;/b&gt;&lt;br/&gt;&lt;span style=&quot;font-size:14px&quot;&gt;[Container: Object Storage]&lt;br/&gt;S3-совместимое хранилище&lt;/span&gt;&lt;br/&gt;&lt;span style=&quot;font-size:15px&quot;&gt;Закрытые медицинские файлы&lt;br/&gt;и версии объектов&lt;/span&gt;&lt;br/&gt;&lt;span style=&quot;font-size:13px&quot;&gt;FR-06; NFR-04, NFR-07&lt;/span&gt;" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=15;align=center;verticalAlign=middle;spacing=10;fillColor=#347FB9;strokeColor=#21679D;fontColor=#FFFFFF;strokeWidth=1.4;shape=cylinder3;boundedLbl=1;backgroundOutline=1;size=14;" vertex="1" parent="scope">
+          <mxGeometry x="354.29" y="930.24" width="237.41" height="211.86" as="geometry" />
+        </mxCell>
+        <mxCell id="redis" value="&lt;b style=&quot;font-size:18px&quot;&gt;Канал обновлений&lt;/b&gt;&lt;br/&gt;&lt;span style=&quot;font-size:14px&quot;&gt;[Container: Backplane]&lt;br/&gt;Redis&lt;/span&gt;&lt;br/&gt;&lt;span style=&quot;font-size:15px&quot;&gt;Передача событий SignalR&lt;br/&gt;между экземплярами API&lt;/span&gt;&lt;br/&gt;&lt;span style=&quot;font-size:13px&quot;&gt;FR-05; NFR-01, NFR-02&lt;/span&gt;" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=15;align=center;verticalAlign=middle;spacing=10;fillColor=#347FB9;strokeColor=#21679D;fontColor=#FFFFFF;strokeWidth=1.4;shape=cylinder3;boundedLbl=1;backgroundOutline=1;size=14;" vertex="1" parent="scope">
+          <mxGeometry x="638.54" y="930.24" width="214.93" height="211.86" as="geometry" />
+        </mxCell>
+        <mxCell id="edge0" value="" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#526779;strokeWidth=1.2;exitX=0.49999999999999994;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="web" target="gateway">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="295.00" y="311.98" />
+              <mxPoint x="295.00" y="359.22" />
+              <mxPoint x="295.00" y="399.25" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edgeLabel0" value="Загружает интерфейс,&lt;br/&gt;передаёт команды и получает события&lt;br/&gt;[HTTPS/REST, WSS]" style="text;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=14;fontColor=#324C61;fillColor=#FFFFFF;strokeColor=none;spacing=2;" vertex="1" parent="1">
+          <mxGeometry x="284.11" y="308.88" width="278.50" height="64.00" as="geometry" />
+        </mxCell>
+        <mxCell id="edge1" value="" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#526779;strokeWidth=1.2;exitX=0.5695064000099128;exitY=1;exitDx=0;exitDy=0;entryX=0.1749065651556511;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="gateway" target="api">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="323.53" y="608.39" />
+              <mxPoint x="334.86" y="656.56" />
+              <mxPoint x="352.05" y="672.52" />
+              <mxPoint x="373.83" y="692.76" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edgeLabel1" value="Направляет REST-запросы&lt;br/&gt;и соединения SignalR&lt;br/&gt;[HTTPS/REST, WSS]" style="text;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=14;fontColor=#324C61;fillColor=#FFFFFF;strokeColor=none;spacing=2;" vertex="1" parent="1">
+          <mxGeometry x="329.68" y="599.36" width="188.50" height="64.00" as="geometry" />
+        </mxCell>
+        <mxCell id="edge2" value="" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#526779;strokeWidth=1.2;exitX=0.3590201133343732;exitY=1;exitDx=0;exitDy=0;entryX=0.6453868218299059;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="worker" target="api">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="546.27" y="602.79" />
+              <mxPoint x="523.28" y="650.50" />
+              <mxPoint x="503.89" y="690.74" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edgeLabel2" value="Запускает распределение,&lt;br/&gt;переназначение и проверку SLA&lt;br/&gt;[HTTPS/mTLS]" style="text;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=14;fontColor=#324C61;fillColor=#FFFFFF;strokeColor=none;spacing=2;" vertex="1" parent="1">
+          <mxGeometry x="532.60" y="599.36" width="233.50" height="64.00" as="geometry" />
+        </mxCell>
+        <mxCell id="edge3" value="" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#526779;strokeWidth=1.2;exitX=0;exitY=0.97261163032191;exitDx=0;exitDy=0;entryX=0.577252062443745;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="api" target="db">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="290.74" y="874.56" />
+              <mxPoint x="251.52" y="896.64" />
+              <mxPoint x="243.40" y="936.39" />
+              <mxPoint x="234.43" y="980.30" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edgeLabel3" value="Читает данные, сохраняет&lt;br/&gt;операции одной транзакцией&lt;br/&gt;[SQL/TLS]" style="text;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=14;fontColor=#324C61;fillColor=#FFFFFF;strokeColor=none;spacing=2;" vertex="1" parent="1">
+          <mxGeometry x="243.26" y="889.84" width="211.00" height="64.00" as="geometry" />
+        </mxCell>
+        <mxCell id="edge4" value="" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#526779;strokeWidth=1.2;exitX=0.48358789802299096;exitY=1;exitDx=0;exitDy=0;entryX=0.32128175060485376;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="api" target="documents">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="457.57" y="877.37" />
+              <mxPoint x="456.52" y="896.64" />
+              <mxPoint x="456.52" y="947.04" />
+              <mxPoint x="462.27" y="961.32" />
+              <mxPoint x="470.18" y="981.01" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edgeLabel4" value="Сохраняет и читает&lt;br/&gt;разрешённые документы&lt;br/&gt;[S3 API / HTTPS]" style="text;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=14;fontColor=#324C61;fillColor=#FFFFFF;strokeColor=none;spacing=2;" vertex="1" parent="1">
+          <mxGeometry x="449.51" y="889.84" width="173.50" height="64.00" as="geometry" />
+        </mxCell>
+        <mxCell id="edge5" value="" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#526779;strokeWidth=1.2;exitX=0.9059338604097592;exitY=1;exitDx=0;exitDy=0;entryX=0.10702972913619126;entryY=0.01897479467572917;entryDx=0;entryDy=0;" edge="1" parent="1" source="api" target="redis">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="597.10" y="877.37" />
+              <mxPoint x="623.00" y="896.64" />
+              <mxPoint x="659.82" y="940.63" />
+              <mxPoint x="698.78" y="987.18" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edgeLabel5" value="Передаёт события об изменениях&lt;br/&gt;между экземплярами API&lt;br/&gt;[RESP/TLS]" style="text;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=14;fontColor=#324C61;fillColor=#FFFFFF;strokeColor=none;spacing=2;" vertex="1" parent="1">
+          <mxGeometry x="653.47" y="889.84" width="241.00" height="64.00" as="geometry" />
+        </mxCell>
+        <mxCell id="scope-title" parent="1" vertex="1" value="Сервис консультаций медсестёр [System]" style="text;html=1;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=none;fontColor=#4D6475;fontFamily=Arial;fontSize=19;align=center;verticalAlign=middle;">
+          <mxGeometry as="geometry" x="283.5" y="63.8" width="400" height="30" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
